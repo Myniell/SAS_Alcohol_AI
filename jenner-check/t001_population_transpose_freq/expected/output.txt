@@ -1,0 +1,157 @@
+                                               Distribution by age group         16:57 Saturday, December 12, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             Age_group    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             20-34               4       33.33             4        33.33
+                             35-49               4       33.33             8        66.67
+                             50-65               4       33.33            12       100.00
+
+                                                    Chi-Square Test
+                                                 for Equal Proportions
+
+                                      Chi-Square                           0.0000
+                                      DF                                        2
+                                      Pr > ChiSq                           1.0000
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 12
+
+                                       Distribution of cognac consumers (YES/NO)                                       2
+                                                                                 16:57 Saturday, December 12, 2026
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              Cognac    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   1           8       66.67             8        66.67
+                                   2           4       33.33            12       100.00
+
+                                                    Chi-Square Test
+                                                 for Equal Proportions
+
+                                      Chi-Square                           1.3333
+                                      DF                                        1
+                                      Pr > ChiSq                           0.2482
+
+                                                    Sample Size = 12
+
+                                     Distribution of cognac consumers based on sex                                     3
+                                                                                 16:57 Saturday, December 12, 2026
+
+                                                   The FREQ Procedure
+
+                                                  Table of R6_1 by R2
+
+                                          R6_1      R2
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |Male    |Female  |  Total
+                                          ---------+--------+--------+
+                                                 1 |      0 |      2 |      2
+                                                   |   0.00 |  16.67 |  16.67
+                                                   |   0.00 | 100.00 |
+                                                   |   0.00 |  33.33 |
+                                          ---------+--------+--------+
+                                                 2 |      0 |      2 |      2
+                                                   |   0.00 |  16.67 |  16.67
+                                                   |   0.00 | 100.00 |
+                                                   |   0.00 |  33.33 |
+                                          ---------+--------+--------+
+                                                 3 |      2 |      1 |      3
+                                                   |  16.67 |   8.33 |  25.00
+                                                   |  66.67 |  33.33 |
+                                                   |  33.33 |  16.67 |
+                                          ---------+--------+--------+
+                                                 4 |      2 |      0 |      2
+                                                   |  16.67 |   0.00 |  16.67
+                                                   | 100.00 |   0.00 |
+                                                   |  33.33 |   0.00 |
+                                          ---------+--------+--------+
+                                                 5 |      2 |      1 |      3
+                                                   |  16.67 |   8.33 |  25.00
+                                                   |  66.67 |  33.33 |
+                                                   |  33.33 |  16.67 |
+                                          ---------+--------+--------+
+                                          Total           6        6       12
+                                                      50.00    50.00   100.00
+
+                                           Statistics for Table of R6_1 by R2
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      6.6667    0.1546
+                                 Likelihood Ratio Chi-Square    4      8.9974    0.0612
+                                 Mantel-Haenszel Chi-Square     1      3.8732    0.0491
+                                 Phi Coefficient                       0.7454
+                                 Contingency Coefficient               0.5976
+                                 Cramer's V                            0.7454
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 12
+
+                                  Distribution of cognac consumers based on age groups                                 4
+                                                                                 16:57 Saturday, December 12, 2026
+
+                                                   The FREQ Procedure
+
+                                               Table of R6_1 by Age_group
+
+                                      R6_1      Age_group
+
+                                      Frequency|
+                                      Percent  |
+                                      Row Pct  |
+                                      Col Pct  |20-34   |35-49   |50-65   |  Total
+                                      ---------+--------+--------+--------+
+                                             1 |      1 |      1 |      0 |      2
+                                               |   8.33 |   8.33 |   0.00 |  16.67
+                                               |  50.00 |  50.00 |   0.00 |
+                                               |  25.00 |  25.00 |   0.00 |
+                                      ---------+--------+--------+--------+
+                                             2 |      0 |      1 |      1 |      2
+                                               |   0.00 |   8.33 |   8.33 |  16.67
+                                               |   0.00 |  50.00 |  50.00 |
+                                               |   0.00 |  25.00 |  25.00 |
+                                      ---------+--------+--------+--------+
+                                             3 |      1 |      1 |      1 |      3
+                                               |   8.33 |   8.33 |   8.33 |  25.00
+                                               |  33.33 |  33.33 |  33.33 |
+                                               |  25.00 |  25.00 |  25.00 |
+                                      ---------+--------+--------+--------+
+                                             4 |      1 |      0 |      1 |      2
+                                               |   8.33 |   0.00 |   8.33 |  16.67
+                                               |  50.00 |   0.00 |  50.00 |
+                                               |  25.00 |   0.00 |  25.00 |
+                                      ---------+--------+--------+--------+
+                                             5 |      1 |      1 |      1 |      3
+                                               |   8.33 |   8.33 |   8.33 |  25.00
+                                               |  33.33 |  33.33 |  33.33 |
+                                               |  25.00 |  25.00 |  25.00 |
+                                      ---------+--------+--------+--------+
+                                      Total           4        4        4       12
+                                                  33.33    33.33    33.33   100.00
+
+                                       Statistics for Table of R6_1 by Age_group
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     8      3.0000    0.9344
+                                 Likelihood Ratio Chi-Square    8      4.8656    0.7718
+                                 Mantel-Haenszel Chi-Square     1      0.0581    0.8095
+                                 Phi Coefficient                       0.5000
+                                 Contingency Coefficient               0.4472
+                                 Cramer's V                            0.3536
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 12
+
+

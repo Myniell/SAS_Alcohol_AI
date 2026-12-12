@@ -1,0 +1,50 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* mock input standing in for Projet.log (one row per respondent, classe5 = cluster-5 membership) */
+4          libname Projet ".";
+NOTE: Library PROJET assigned path=..
+5          data Projet.log;
+6            do i = 1 to 80;
+7              r2 = 1 + mod(i,2);
+8              clage = 1 + mod(i,3);
+9              us5a_1 = 1 + mod(i*2,5); us5a_2 = 1 + mod(i*3,5); us5a_3 = 1 + mod(i,5);
+10             r12 = 1 + mod(i*5,6); r13 = 1 + mod(i,3); r14 = 1 + mod(i*7,2);
+11             classe5 = (mod(i*i + 3*us5a_3 + r2, 7) < 3);
+12             output;
+13           end;
+14           drop i;
+15         run;
+
+NOTE: The data set Projet.log has 80 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         libname Projet ".";
+NOTE: Library PROJET assigned path=..
+17
+18         data Alcool_D_Q1;
+19         set Projet.log;
+20
+21         proc logistic data = Alcool_D_Q1 descending;
+
+NOTE: There were 80 observations read from the data set Projet.log.
+NOTE: The data set WORK.ALCOOL_D_Q1 has 80 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22         model classe5 = r2 clage us5a_1 us5a_2 us5a_3 r12 r13 r14;
+23         output out = Alcool_pred pred = classe_pred;
+24         title 'Logistic regression';
+25         run;
+NOTE: The data set WORK.ALCOOL_PRED has 80 observations and 11 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+

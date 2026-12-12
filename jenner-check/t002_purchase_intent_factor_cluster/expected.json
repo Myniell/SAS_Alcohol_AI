@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-12T16:57:43Z",
+  "_captured_run_id": "r_77b79d6afa5643d2beaa0eab0a2094e8",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE CLUSTER used (Total process time):",
+    "NOTE: PROCEDURE FACTOR used (Total process time):",
+    "NOTE: PROCEDURE FORMAT used (Total process time):",
+    "NOTE: PROCEDURE FREQ used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

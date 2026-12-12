@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-12T16:57:44Z",
+  "_captured_run_id": "r_e293bdb20fc44d6897031f0c6eb9dc46",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE LOGISTIC used (Total process time):",
+    "NOTE: The data set Projet.log has 80 observations and 9 variables.",
+    "NOTE: The data set WORK.ALCOOL_D_Q1 has 80 observations and 9 variables.",
+    "NOTE: The data set WORK.ALCOOL_PRED has 80 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
