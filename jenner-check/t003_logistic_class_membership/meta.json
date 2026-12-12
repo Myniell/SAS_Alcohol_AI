@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_logistic_class_membership",
+  "source_file": "Projet.sas",
+  "source_blob_sha": "ea5c6df2ba5d1ed58cf9941a9334fa4424ef6b7c",
+  "source_commit": "086f7b19c7b26dbd75108d3ef55efd0fe8b620cc",
+  "notes": "Projet.sas section split; mock input and libname path rewritten to '.', analysis statements unchanged"
+}

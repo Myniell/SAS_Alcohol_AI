@@ -1,0 +1,78 @@
+                                                  Logistic regression            16:57 Saturday, December 12, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.ALCOOL_D_Q1
+                                      Response Variable          classe5         
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        80
+                                         Number of Observations Used        80
+
+                                                    Response Profile            
+                                           Probability modeled is classe5='1'   
+
+                                        Ordered Value  classe5   Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      37
+                                                    2  0                      43
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               112.453                   113.005
+                                  SC                114.835                   129.679
+                                  -2 Log L          110.453                    99.005
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     11.4481         6      0.0755
+                                   Score                10.9672         6      0.0894
+                                   Wald                 10.0201         6      0.1238
+
+                                        Analysis of Maximum Likelihood Estimates                 
+
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1   -0.0202          1.2023           0.0003      0.9866
+                       r2                1    0.4139          0.5101           0.6583      0.4171
+                       clage             1   -0.3155          0.3075           1.0526      0.3049
+                       us5a_1            1   -0.1413          0.2096           0.4545      0.5002
+                       us5a_2            1    0.4993          0.2067           5.8381      0.0157
+                       us5a_3            1   -0.3205          0.2458           1.6998      0.1923
+                       r12               1   -0.0709          0.1525           0.2165      0.6417
+                       r13               0         0               .                .           .
+                       r14               0         0               .                .           .
+
+                                                  Odds Ratio Estimates                
+
+                                                            95% Wald Confidence Limits
+                                  Effect    Point Estimate                            
+                                  --------  --------------  ------------  ------------
+                                  r2                 1.513         0.557         4.111
+                                  clage              0.729         0.399         1.333
+                                  us5a_1             0.868         0.576         1.309
+                                  us5a_2             1.648         1.099         2.470
+                                  us5a_3             0.726         0.448         1.175
+                                  r12                0.932         0.691         1.256
+                                  r13                1.000         1.000         1.000
+                                  r14                1.000         1.000         1.000
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      70.9  Somers' D     0.440
+                             Percent Discordant      26.9  Gamma         0.450
+                             Percent Tied             2.2  Tau-a         0.222
+                             Pairs                   1591  c             0.720
+
+

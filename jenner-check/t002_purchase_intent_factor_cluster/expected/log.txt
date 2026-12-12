@@ -1,0 +1,428 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* mock input standing in for Alcool_A_Q3 (the wide table built by the first half of Projet.sas) */
+4          data Alcool_A_Q3;
+5            array ia1_[40] ia1_1-ia1_40;
+6            seed = 20240;
+7            do nuq = 1 to 60;
+8              R2 = 1 + mod(nuq,2);
+9              R5 = 1 + mod(nuq*3,7);
+10             Age_group = 20 + 15*mod(nuq,3);
+11             us5a_1 = 1 + mod(nuq,5); us5a_2 = 1 + mod(nuq*2,5); us5a_3 = 1 + mod(nuq*3,5);
+12             g = mod(nuq,4);
+13             do k = 1 to 40;
+14               base = 1 + mod(nuq*k + k*k + g*(k>20)*2, 5);
+15               ia1_[k] = base;
+16             end;
+17             output;
+18           end;
+19           drop seed g k base;
+20         run;
+
+NOTE: The data set WORK.ALCOOL_A_Q3 has 60 observations and 47 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+22         /* B : L’offre */
+23         /* Analyse de l’offre en fonction des intentions d’achat : l’objectif est de réaliser une Analyse en Composantes Principales (ACP) des variables IA1 (intention d’achat)
+24         1. Recodez les réponses aux questions codées initialement de 1 à 5 (1-Certainement pas à 5-Certainement) en « probabilité » d’achat appelé los (likelihood of success) (1=0, 2=0, 3=0, 4=0.7 et 5=1). */
+25         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+26
+27         PROC FORMAT;
+28         value los
+29         1 = 0
+30         2 = 0
+31         3 = 0
+32         4 = 0.7
+33         5 = 1
+34         ;
+35         run;
+NOTE: Format LOS has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         data Alcool_B_Q1;
+38           set Alcool_A_Q3;
+39           array prob ia1_2 ia1_3 ia1_4 ia1_5 ia1_6 ia1_7 ia1_8 ia1_9 ia1_10 ia1_11 ia1_15 ia1_17 ia1_18 ia1_19 ia1_21 ia1_22 ia1_23 ia1_24 ia1_25 ia1_30 ia1_31 ia1_33 ia1_34 ia1_35 ia1_36 ia1_37;
+40           do index=1 to dim(prob);
+41             prob[index] = input(put(prob[index],los.),32.);
+42           end;
+43           drop index;
+44         run;
+
+NOTE: There were 60 observations read from the data set WORK.ALCOOL_A_Q3.
+NOTE: The data set WORK.ALCOOL_B_Q1 has 60 observations and 47 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+45
+46         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+47         /* 2. Réaliser une analyse en composante principale avec une rotation varimax (R=V). Combien d’axes retenez-vous et pourquoi ? */
+48         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+49
+50         PROC FACTOR DATA = Alcool_B_Q1
+51         out=Alcool_B_Q2
+52         method =principal
+53         scree
+54         nfactors=6
+55         rotate=varimax
+56         fuzz = 0.32
+57         ;
+58         var ia1_2 ia1_3 ia1_4 ia1_5 ia1_6 ia1_7 ia1_8 ia1_9 ia1_10 ia1_11 ia1_15 ia1_17 ia1_18 ia1_19 ia1_21 ia1_22 ia1_23 ia1_24 ia1_25 ia1_30 ia1_31 ia1_33 ia1_34 ia1_35 ia1_36 ia1_37;
+59         title "PCA"
+60         run;
+NOTE: PROCEDURE FACTOR used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+61
+62         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+63         /* 4. Donner un nom à chacun des facteurs (groupe de produits) */
+64         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+65
+66         data Alcool_B_Q2;
+67         set Alcool_B_Q2;
+68         label Factor1 = 'Cognac_T1'Factor2 = 'Cognac_T2' Factor3 = 'Vodka' Factor4 = 'DessertWine_Gin' Factor5 = 'Whisky' Factor6 = 'Rhum';
+69         run;
+
+NOTE: There were 60 observations read from the data set WORK.ALCOOL_B_Q2.
+NOTE: The data set WORK.ALCOOL_B_Q2 has 60 observations and 53 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+70
+71         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+72         /* 5. Construisez 6 nouvelles variables (Proba_F1 à Proba_F6) correspondant à la probabilité moyenne d’acheter les produits du
+73         facteur1, facteur2 --- facteur6 pour chacun des sujets. Les variables crées se nommeront Proba_F1 à Proba_F6. */
+74         /* 6. Appliquer un label à ces facteurs en fonction du nom donné ci-dessus. */
+75         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+76
+77         data Alcool_B_Q5;
+78         set Alcool_B_Q2;
+79         Proba_F1 = sum(of ia1_4 ia1_5 ia1_8 ia1_11 ia1_15 ia1_17 ia1_18 ia1_19)/8;
+80         Proba_F2 = sum(of ia1_2 ia1_3 ia1_6 ia1_7 ia1_9 ia1_10)/6;
+81         Proba_F3 = sum(of ia1_33 ia1_34 ia1_35)/3;
+82         Proba_F4 = sum(of ia1_21 ia1_22 ia1_23 ia1_36 ia1_37)/5;
+83         Proba_F5 = sum(of ia1_24 ia1_25)/2;
+84         Proba_F6 = sum(of ia1_30 ia1_31)/2;
+85         label Proba_F1 = 'Prob_Cognac_T1'Proba_F2 = 'Prob_Cognac_T2' Proba_F3 = 'Prob_Vodka' Proba_F4 = 'Prob_DessertWine_Gin' Proba_F5 = 'Proba_Whisky' Proba_F6 = 'Prob_Rhum';
+86         run;
+
+NOTE: There were 60 observations read from the data set WORK.ALCOOL_B_Q2.
+NOTE: The data set WORK.ALCOOL_B_Q5 has 60 observations and 59 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+87
+88         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+89         /* 7. Calculer les moyennes des variables Proba_F1 à Proba_F6 selon le sexe et la classe d’âge (créée à l’exercice A3) – Commenter */
+90         /*----------------------------------------------------------------------------------------------------------------------------------------*/
+91
+92         proc means data=Alcool_B_Q5 nway;
+93         	class R2 Age_group;
+94         	var Proba_F1;
+95         	output out = Cognac_1_per_Gender_And_Age mean=avg_result;
+96         	title "Average";
+97         run;
+NOTE: The data set WORK.COGNAC_1_PER_GENDER_AND_AGE has 6 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98
+99         proc means data=Alcool_B_Q5 nway;
+100        	class R2 Age_group;
+101        	var Proba_F2;
+102        	output out = Cognac_2_per_Gender_And_Age mean=avg_result;
+103        	title "Average";
+104        run;
+NOTE: The data set WORK.COGNAC_2_PER_GENDER_AND_AGE has 6 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106        proc means data=Alcool_B_Q5 nway;
+107        	class R2 Age_group;
+108        	var Proba_F3;
+109        	output out = Vodka_per_Gender_And_Age mean=avg_result;
+110        run;
+NOTE: The data set WORK.VODKA_PER_GENDER_AND_AGE has 6 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        proc means data=Alcool_B_Q5 nway;
+113        	class R2 Age_group;
+114        	var Proba_F4;
+115        	output out = DWine_Gin_per_Gender_And_Age mean=avg_result;
+116        	title "Average";
+117        run;
+NOTE: The data set WORK.DWINE_GIN_PER_GENDER_AND_AGE has 6 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+118
+119        proc means data=Alcool_B_Q5 nway;
+120        	class R2 Age_group;
+121        	var Proba_F5;
+122        	output out = Whisky_per_Gender_And_Age mean=avg_result;
+123        	title "Average";
+124        run;
+NOTE: The data set WORK.WHISKY_PER_GENDER_AND_AGE has 6 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125
+126        proc means data=Alcool_B_Q5 nway;
+127        	class R2 Age_group;
+128        	var Proba_F6;
+129        	output out = Rhum_per_Gender_And_Age mean=avg_result;
+130        	title "Average";
+131        run;
+NOTE: The data set WORK.RHUM_PER_GENDER_AND_AGE has 6 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132
+133        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+134        /* C : Classification en fonction de la probabilité d’acheter. */
+135        /* 1. Réaliser une Classification (CAH) en utilisant les variables Proba_F1 à Proba_F6.
+136        La méthode utilisée est la méthode de WARD et l’identifiant des individus est la variable NUQ.*/
+137        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+138
+139        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+140
+141        PROC cluster data=Alcool_B_Q5 plots(maxpoints=264) outtree=tree ccc method=ward pseudo print=15;
+142        id nuq;
+143        var Proba_F1 Proba_F2 Proba_F3 Proba_F4 Proba_F5 Proba_F6;
+144        title "CLUSTERING"
+145        run;
+NOTE: PROC CLUSTER: 6 variables clustered using Ward method
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.33 seconds
+      cpu time            0.31 seconds
+      
+
+146
+147        proc tree data=tree out=clus5 nclusters=5;
+148        id nuq;
+149        copy Proba_F1 Proba_F2 Proba_F3 Proba_F4 Proba_F5 Proba_F6;
+150        run;
+NOTE: PROCEDURE TREE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151
+152        ods graphics off;
+NOTE: ODS Graphics is OFF.
+153
+154        proc sort data=clus5;
+155        by nuq;
+156        run;
+NOTE: There were 60 observations read from the data set WORK.CLUS5.
+NOTE: The data set WORK.CLUS5 has 60 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+157
+158        data Alcool_C_Q3;
+159        	merge Alcool_B_Q5 clus5;
+160        	by nuq Proba_F1 Proba_F2 Proba_F3 Proba_F4 Proba_F5 Proba_F6;
+161        run;
+
+NOTE: There were 60 observations read from the data set WORK.ALCOOL_B_Q5.
+NOTE: There were 60 observations read from the data set WORK.CLUS5.
+NOTE: The data set WORK.ALCOOL_C_Q3 has 60 observations and 61 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+162
+163        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+164        /*a. Calculez l’effectif des classes */
+165        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+166
+167        PROC sort data=clus5;
+168        by cluster;
+169        run;
+NOTE: There were 60 observations read from the data set WORK.CLUS5.
+NOTE: The data set WORK.CLUS5 has 60 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+170
+171        proc sql;
+172        select cluster, count(*) as size from clus5 group by cluster;
+173        run;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+174
+175        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+176        /*b. Descriptif des classes en termes de variables qui ont construit les classes (les variables Proba_F1 à Proba_F6) */
+177        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+178
+179        Proc print data = clus5;
+180        by cluster;
+181        run;
+
+NOTE: There were 60 observations read from the data set WORK.CLUS5.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+182
+183        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+184        /* c. Descriptif des classes en termes de sexe, classe d’âge et de consommation de vins spiritueux (question R5). */
+185        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+186
+187        /*NOTE: Je ne savais pas si vous vouliez que toute la distribution soit séparée ou ensemble (by gender, age, etc), alors j'ai fait les deux. */
+188
+189        /*
+190        PROC FREQ data = Alcool_C_Q3;
+191        tables cluster*R2*Age_group*R5
+192        /chisq
+193        ;
+194        title 'Distribution within clusters based on sex, age_group and wine consumption';
+195        run;
+196        */
+197
+198        PROC FREQ data = Alcool_C_Q3;
+199        tables cluster*R2
+200        /chisq
+201        ;
+202        title 'Distribution within clusters based on sex';
+203        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+204
+205        PROC FREQ data = Alcool_C_Q3;
+206        tables cluster*Age_group
+207        /chisq
+208        ;
+209        title 'Distribution within clusters based on age groups';
+210        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+211
+212        PROC FREQ data = Alcool_C_Q3;
+213        tables cluster*R5
+214        /chisq
+215        ;
+216        title 'Distribution within clusters based on wine consumption';
+217        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+218
+219        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+220        /* Construisez 3 indicatrices (variable valant 1=oui ou 0=Non)
+221         traduisant le fait d’utiliser souvent ou très souvent « Pure, no ice » ET « Pure with ICE » ET « dans un cocktail ».*/
+222        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+223
+224        data Alcool_C_Q3;
+225        set Alcool_C_Q3;
+226        label us5a_1 = 'Pure, with no ice' us5a_2 = 'Pure, with ice' us5a_3 = 'Mixed in a cocktail';
+227        run;
+
+NOTE: There were 60 observations read from the data set WORK.ALCOOL_C_Q3.
+NOTE: The data set WORK.ALCOOL_C_Q3 has 60 observations and 61 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+228
+229        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+230        /* Caractériser les 5 classes avec ces 3 nouvelles variables. */
+231        /*----------------------------------------------------------------------------------------------------------------------------------------*/
+232
+233        /*
+234        PROC FREQ data = Alcool_C_Q3;
+235        tables cluster*us5a_1*us5a_2*us5a_3
+236        /chisq
+237        ;
+238        title 'Distribution within clusters based on sex, age_group and wine consumption';
+239        run;
+240        */
+241
+242        PROC FREQ data = Alcool_C_Q3;
+243        tables cluster*us5a_1
+244        /chisq
+245        ;
+246        title 'Distribution within clusters - Pure with no ice';
+247        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+248
+249        PROC FREQ data = Alcool_C_Q3;
+250        tables cluster*us5a_2
+251        /chisq
+252        ;
+253        title 'Distribution within clusters - Pure with ice';
+254        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+255
+256        PROC FREQ data = Alcool_C_Q3;
+257        tables cluster*us5a_3
+258        /chisq
+259        ;
+260        title 'Distribution within clusters ';
+261        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+262
+
